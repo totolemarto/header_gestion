@@ -13,19 +13,20 @@ function M.create_define()
         local the_define = string.upper(full_path)
         local the_define = the_define:gsub("%.", "_")
         local write_header = {"#ifndef " .. the_define,
-        "#define " .. the_define,
-        "",
-        "#endif // " .. the_define
-    }
-    vim.fn.append(0, write_header)
-    vim.api.nvim_buf_set_lines(
-        0,
-        -2,
-        -1,
-        false,
-        {}
-    )
-    vim.fn.setpos(".", {0,3,0,0})
+                              "#define " .. the_define,
+                              "",
+                              "#endif // " .. the_define
+                            }
+        vim.fn.append(0, write_header)
+        vim.api.nvim_buf_set_lines(
+            0,
+            -2,
+            -1,
+            false,
+            {}
+        )
+        vim.fn.setpos(".", {0,3,0,0})
+    end
 end
 
 
@@ -43,7 +44,7 @@ function M.setup()
     vim.keymap.set("n", keymap, M.create_define, {
         desc = "add header for the .h file",
         silent = true, -- Prevents the command from being echoed in the command line
-	})
+    })
 end
 
 return M

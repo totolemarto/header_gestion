@@ -34,16 +34,16 @@ function M.setup()
     opts = opts or {}
 
     -- Create the user command
-    vim.api.nvim_create_user_command("create_define", M.create_define, {})
+    vim.api.nvim_create_user_command("CreateDefine", M.create_define, {})
 
     -- Set up a key mapping
     -- Use opts.keymap if provided, otherwise default to '<leader>hw'
-    local keymap = opts.keymap or "<leader>cd"
+    local keymap = opts.keymap or "<leader>cb"
 
     -- Create the keymap
     vim.keymap.set("n", keymap, M.create_define, {
         desc = "add header for the .h file",
-        silent = true, -- Prevents the command from being echoed in the command line
+        silent = false, -- Prevents the command from being echoed in the command line
     })
 end
 
